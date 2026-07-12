@@ -306,7 +306,7 @@
                         </form>
 
                         <div class="footer-text">
-                            © {{ date('Y') }} Crowdfunding Platform
+                            © {{ date('Y') }} Crowdfunding Platform - Loop Group (JDNL)
                         </div>
                     </div>
                 </div>

@@ -126,7 +126,7 @@
                             </h3>
                         </div>
 
-                        <div class="stat-icon bg-success text-white"
+                        <div class="stat-icon bg-success text-white">
                             <i class="bi bi-cash-stack"></i>
                         </div>
                     </div>

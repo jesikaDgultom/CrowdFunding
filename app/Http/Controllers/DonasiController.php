@@ -61,9 +61,10 @@ class DonasiController extends Controller
 
     public function validasi(Donasi $donasi)
     {
-        abort_if(Auth::user()->role !== 'admin', 403);
-        $donasi->update(['status' => 'diterima']);
+        $donasi->update([
+            'status' => 'diterima'
+        ]);
 
-        return back()->with('success', 'Donasi berhasil divalidasi');
+        return back()->with('success', 'Donasi berhasil divalidasi.');
     }
 }

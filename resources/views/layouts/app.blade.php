@@ -255,7 +255,7 @@
             <hr>
 
             <p>
-                © {{ date('Y') }} Crowdfunding System • Dibuat dengan Laravel & Bootstrap 5
+                © {{ date('Y') }} Crowdfunding System • Loop Group (JDNL)
             </p>
         </footer>
     </div>
@@ -327,6 +327,41 @@
             });
         });
     </script>
+
+    <script>
+        document.querySelectorAll('.form-validasi').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Validasi Donasi?',
+                    text: 'Donasi yang telah divalidasi akan diterima dan dana akan masuk ke total kampanye.',
+                    showCancelButton: true,
+                    confirmButtonColor: '#16a34a',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, Terima',
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+
+    @if(session('success'))
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: '{{ session('success') }}',
+                confirmButtonColor: '#16a34a'
+            });
+        </script>
+    @endif
 
 </body>
 

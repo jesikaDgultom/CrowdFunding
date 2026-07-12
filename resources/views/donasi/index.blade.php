@@ -167,16 +167,17 @@
 
                                 <td class="text-center">
                                     @if($item->isPending())
-                                        <form action="{{ route('donasi.validasi',$item->id) }}" method="POST">
-                                            @csrf
-                                            @method('PUT')
+                                        <form action="{{ route('donasi.validasi', $item->id) }}"
+                                        method="POST"
+                                        class="form-validasi d-inline">
 
-                                            <button class="btn btn-success btn-sm btn-custom" onclick="return confirm('Validasi donasi ini?')">
-                                                <i class="bi bi-check-circle-fill"></i>
+                                        @csrf
+                                        @method('PUT')
 
-                                                Terima
-                                            </button>
-                                        </form>
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="bi bi-check-circle"></i> Terima
+                                        </button>
+                                    </form>
                                     @else
                                         <span class="badge bg-secondary">
                                             Selesai
