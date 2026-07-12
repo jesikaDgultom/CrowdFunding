@@ -181,11 +181,11 @@
                                         Edit
                                     </a>
 
-                                    <form action="{{ route('kampanye.destroy',$item->id) }}" method="POST" class="d-inline">
+                                    <form action="{{ route('kampanye.destroy',$item->id) }}" method="POST" class="d-inline form-delete">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn btn-danger btn-sm btn-action" onclick="return confirm('Yakin ingin menghapus kampanye ini?')">
+                                        <button type="button" class="btn btn-danger btn-sm btn-action btn-delete">
                                             <i class="bi bi-trash-fill"></i>
                                             Hapus
                                         </button>

@@ -209,10 +209,10 @@
 
                             <li class="px-3 pb-3">
 
-                                <form action="{{ route('logout') }}" method="POST">
+                                <form id="logoutForm" action="{{ route('logout') }}" method="POST">
                                     @csrf
 
-                                    <button class="btn btn-danger w-100">
+                                    <button type="button" id="btnLogout" class="btn btn-danger w-100">
                                         <i class="bi bi-box-arrow-right"></i>
                                         Logout
                                     </button>
@@ -261,6 +261,72 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.getElementById('btnLogout').addEventListener('click', function () {
+            Swal.fire({
+                title: 'Apakah Anda yakin ingin logout?',
+                text: 'Anda harus login kembali untuk mengakses sistem.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, Logout',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                reverseButtons: true,
+                background: '#fff',
+                borderRadius: '20px',
+                allowOutsideClick: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Berhasil Logout',
+                        text: 'Sampai jumpa kembali!',
+                        icon: 'success',
+                        timer: 1200,
+                        showConfirmButton: false
+                    }).then(() => {
+                        document.getElementById('logoutForm').submit();
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll('.btn-delete').forEach(function(button){
+            button.addEventListener('click', function(){
+                let form = this.closest('.form-delete');
+
+                Swal.fire({
+                    title: 'Hapus Kampanye?',
+                    text: 'Data kampanye yang dihapus tidak dapat dikembalikan.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Ya, Hapus',
+                    cancelButtonText: 'Batal',
+                    reverseButtons: true,
+                    allowOutsideClick: false
+                }).then((result)=>{
+                    if(result.isConfirmed){
+                        Swal.fire({
+                            title: 'Berhasil!',
+                            text: 'Kampanye berhasil dihapus.',
+                            icon: 'success',
+                            timer: 1200,
+                            showConfirmButton: false
+                        }).then(()=>{
+                            form.submit();
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 
 </body>
 
